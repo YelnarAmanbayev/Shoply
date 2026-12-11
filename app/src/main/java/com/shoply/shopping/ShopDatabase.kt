@@ -8,7 +8,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class ShopDatabase(context: Context) : SQLiteOpenHelper(context, "shoply.db", null, 1) {
+class ShopDatabase(context: Context) :
+    SQLiteOpenHelper(context, "shoply.db", null, 2) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE products(id INTEGER PRIMARY KEY, name TEXT, category TEXT, description TEXT, price INTEGER, emoji TEXT)")
         db.execSQL("CREATE TABLE favorites(product_id INTEGER PRIMARY KEY)")
@@ -16,16 +17,16 @@ class ShopDatabase(context: Context) : SQLiteOpenHelper(context, "shoply.db", nu
         db.execSQL("CREATE TABLE orders(id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT, total INTEGER)")
         db.execSQL("CREATE TABLE order_items(id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, product_id INTEGER, quantity INTEGER, price INTEGER)")
         val items = listOf(
-            arrayOf("Беспроводные наушники", "Электроника", "Комфортное звучание и удобная посадка на каждый день.", "18990", "🎧"),
-            arrayOf("Смарт-часы", "Электроника", "Контролируйте активность, уведомления и повседневные задачи.", "24990", "⌚"),
-            arrayOf("Портативная колонка", "Электроника", "Компактная колонка для музыки дома и на прогулке.", "15990", "🔊"),
-            arrayOf("Кроссовки Urban", "Одежда", "Универсальные кроссовки для городского образа.", "21990", "👟"),
-            arrayOf("Худи Basic", "Одежда", "Мягкое худи свободного кроя.", "12990", "🧥"),
-            arrayOf("Рюкзак City", "Аксессуары", "Вместительный рюкзак для учёбы и поездок.", "9990", "🎒"),
-            arrayOf("Солнцезащитные очки", "Аксессуары", "Лаконичный аксессуар для повседневного стиля.", "7990", "🕶️"),
-            arrayOf("Кофейная кружка", "Для дома", "Керамическая кружка для любимых напитков.", "3990", "☕"),
-            arrayOf("Настольная лампа", "Для дома", "Минималистичная лампа для рабочего пространства.", "8990", "💡"),
-            arrayOf("Фитнес-коврик", "Спорт", "Нескользящий коврик для домашних тренировок.", "6990", "🧘")
+            arrayOf("Беспроводные наушники", "Электроника", "Комфортное звучание и удобная посадка на каждый день.", "18990", "product_headphones"),
+            arrayOf("Смарт-часы", "Электроника", "Контролируйте активность, уведомления и повседневные задачи.", "24990", "product_watch"),
+            arrayOf("Портативная колонка", "Электроника", "Компактная колонка для музыки дома и на прогулке.", "15990", "product_speaker"),
+            arrayOf("Кроссовки Urban", "Одежда", "Универсальные кроссовки для городского образа.", "21990", "product_sneakers"),
+            arrayOf("Худи Basic", "Одежда", "Мягкое худи свободного кроя.", "12990", "product_hoodie"),
+            arrayOf("Рюкзак City", "Аксессуары", "Вместительный рюкзак для учёбы и поездок.", "9990", "product_backpack"),
+            arrayOf("Солнцезащитные очки", "Аксессуары", "Лаконичный аксессуар для повседневного стиля.", "7990", "product_sunglasses"),
+            arrayOf("Кофейная кружка", "Для дома", "Керамическая кружка для любимых напитков.", "3990", "product_mug"),
+            arrayOf("Настольная лампа", "Для дома", "Минималистичная лампа для рабочего пространства.", "8990", "product_lamp"),
+            arrayOf("Фитнес-коврик", "Спорт", "Нескользящий коврик для домашних тренировок.", "6990", "product_mat")
         )
         items.forEachIndexed { index, item ->
             val values = ContentValues().apply {
@@ -40,7 +41,33 @@ class ShopDatabase(context: Context) : SQLiteOpenHelper(context, "shoply.db", nu
         }
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+    override fun onUpgrade(
+        db: SQLiteDatabase,
+        oldVersion: Int,
+        newVersion: Int
+    ) {
+        if (oldVersion < 2) {
+            val images = listOf(
+                "product_headphones",
+                "product_watch",
+                "product_speaker",
+                "product_sneakers",
+                "product_hoodie",
+                "product_backpack",
+                "product_sunglasses",
+                "product_mug",
+                "product_lamp",
+                "product_mat"
+            )
+
+            images.forEachIndexed { index, image ->
+                db.execSQL(
+                    "UPDATE products SET emoji=? WHERE id=?",
+                    arrayOf(image, index + 1)
+                )
+            }
+        }
+    }
 
     fun getProducts(search: String = "", category: String = "Все", favoritesOnly: Boolean = false): List<Product> {
         val result = mutableListOf<Product>()

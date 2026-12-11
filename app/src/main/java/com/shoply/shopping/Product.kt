@@ -6,7 +6,7 @@ data class Product(
     val category: String,
     val description: String,
     val price: Int,
-    val emoji: String,
+    val imageName: String,
     var isFavorite: Boolean = false,
     var quantity: Int = 0
 )

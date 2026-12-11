@@ -44,7 +44,7 @@ class CartFragment : Fragment(R.layout.fragment_list) {
             total += item.price * item.quantity
             val row = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL; setPadding(14, 12, 14, 12); setBackgroundResource(
                 R.drawable.bg_input) }
-            val title = TextView(requireContext()).apply { text = "${item.emoji}  ${item.name}"; textSize = 16f; setTextColor(resources.getColor(
+            val title = TextView(requireContext()).apply { text = item.name; textSize = 16f; setTextColor(resources.getColor(
                 R.color.shoply_text, null)) }
             val details = TextView(requireContext()).apply { text = "${item.price} ₸ × ${item.quantity} = ${item.price * item.quantity} ₸"; setTextColor(resources.getColor(
                 R.color.shoply_muted, null)) }
