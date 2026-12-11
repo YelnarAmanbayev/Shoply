@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Shoply" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/shoply_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/shoply_accent</item>
+        <item name="android:statusBarColor">@color/shoply_background</item>
+        <item name="android:navigationBarColor">@color/shoply_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/shoply_background</item>
+    </style>
+</resources>

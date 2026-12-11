@@ -1,0 +1,9 @@
+<resources>
+    <color name="shoply_primary">#5B5CE2</color>
+    <color name="shoply_primary_dark">#4243B8</color>
+    <color name="shoply_accent">#FFB547</color>
+    <color name="shoply_background">#F6F7FB</color>
+    <color name="shoply_text">#202238</color>
+    <color name="shoply_muted">#777B91</color>
+    <color name="white">#FFFFFF</color>
+</resources>
